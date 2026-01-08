@@ -1,0 +1,355 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="icon" href="img/snapedit_1745406959124.jpeg" />
+    <title>Nguyễn Du</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://getbootstrap.com/docs/5.3/assets/css/docs.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"
+    ></script>
+    <style>
+      .drum-container {
+        border: none;
+        height: 572px;
+        border: none;
+      }
+      .nguyendu {
+        display: flex;
+        position: absolute !important;
+        width: auto !important;
+        height: 70% !important;
+        bottom: -5px; /* Adjust this value to position the image vertically */
+        justify-content: center;
+        align-items: center;
+        z-index: 10; /* Ensure this is above the drum images */
+      }
+      .mmb {
+        height: 500px;
+        z-index: 99999999999999999999999999999999;
+      }
+      .forum-button {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        width: 60px;
+        height: 60px;
+        background-color: #ff9f00;
+        color: white;
+        border-radius: 50%;
+        font-size: 24px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-decoration: none;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        z-index: 1000;
+        transition: transform 0.2s ease;
+      }
+      .forum-button:hover {
+        transform: scale(1.1);
+      }
+    </style>
+  </head>
+  <body>
+    <a href="forum.html" class="forum-button"> 💬 </a>
+
+
+  <nav
+      class="navbar navbar-expand-lg bg-body-tertiary"
+      style="background-color: #ff9f00"
+    >
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">
+          <img src="img/snapedit_1745406959124.jpeg" class="avt" alt="" />
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link active underline-animate" href="datvande.html"
+                >Đặt Vấn Đề</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link underline-animate"
+                href="gioithieukhaiquat.html"
+                >Giới thiệu khái quát</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link underline-animate"
+                href="nghethuatthuphap.html"
+                >Nghệ Thuật Thư Pháp</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link underline-animate"
+                href="vanhoadongho.html"
+                >Văn hóa dòng họ Nguyễn Tiên Điền</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link underline-animate" href="TruyenKieu.html"
+                >Truyện Kiều viết tay bằng thư pháp quốc ngữ</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link underline-animate" href="sosanh.html"
+                >So sánh giá trị </a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link underline-animate" href="ketluan.html"
+                >Kết luận</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link underline-animate" href="nguon.html"
+                >Nguồn</a
+              >
+            </li>
+            <li class="nav-item">
+              <a href="Truyện Kiều Bản Tiên Điền.docx" download>
+                <button class="logout-btn">
+                  Tải thông tin chi tiết tại đây
+                </button>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div
+        style="
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 16px;
+        "
+      >
+        <div style="display: flex; align-items: center">
+          <img
+            src="https://i.pravatar.cc/100"
+            class="avt"
+            id="userAvatar"
+            alt="avatar"
+          />
+
+          <h4 id="welcomeText" style="margin: 0"></h4>
+          <input
+            type="file"
+            id="avatarInput"
+            accept="image/*"
+            style="display: none"
+          />
+        </div>
+        <button class="logout-btn" onclick="logout()">Đăng xuất</button>
+      </div>
+    </nav>
+    <div class="content">
+      <div class="image-container">
+        <div class="drum-container">
+          <img
+            class="chin rotate-cw"
+            src="img/Vong 09.svg"
+            alt="Vòng ngoài cùng"
+          />
+          <img class="tam rotate-ccw" src="img/Vong 08.svg" alt="Vòng giữa" />
+          <img
+            class="bay rotate-cw"
+            src="img/Vong 07.svg"
+            alt="Vòng trong cùng"
+          />
+          <img
+            class="sau rotate-ccw"
+            src="img/Vong 06.svg"
+            alt="Vòng trong nhất"
+          />
+          <img
+            class="nam rotate-cw"
+            src="img/Vong 05.svg"
+            alt="Vòng trong nhì"
+          />
+          <img
+            class="tu rotate-ccw"
+            src="img/Vong 04.svg"
+            alt="Vòng trong tam"
+          />
+          <img class="ba rotate-cw" src="img/Vong 03.svg" alt="Vòng trong tứ" />
+          <img
+            class="hai rotate-ccw"
+            src="img/Vong 02.svg"
+            alt="Vòng trong ngũ"
+          />
+          <img
+            class="mot rotate-cw"
+            src="img/Vong 01.svg"
+            alt="Vòng trong lục"
+          />
+          <img class="nguyendu" src="img/anhnguyendu.png" alt="ảnh Nguyễn Du" />
+        </div>
+
+        <div class="anhtruyenkieu">
+          <div id="carouselExampleIndicators" class="carousel slide">
+            <div class="carousel-indicators">
+              <button
+                type="button"
+                data-bs-target="#carouselExampleIndicators"
+                data-bs-slide-to="0"
+                class="active"
+                aria-current="true"
+                aria-label="Slide 1"
+              ></button>
+              <button
+                type="button"
+                data-bs-target="#carouselExampleIndicators"
+                data-bs-slide-to="1"
+                aria-label="Slide 2"
+              ></button>
+              <button
+                type="button"
+                data-bs-target="#carouselExampleIndicators"
+                data-bs-slide-to="2"
+                aria-label="Slide 3"
+              ></button>
+            </div>
+            <div class="carousel-inner">
+              <div class="carousel-item active">
+                <img
+                  src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxISEhMSEhIVFRUVGBgYFxgVFxUXFRUVFxgWFxgXFhgYHSggGBolGxYVITEhJSkrLi4uFx8zODMtNygtLisBCgoKDg0OGhAQGy0lHyYtLS0tLS0tLS0tLS8tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLf/AABEIARIAuAMBEQACEQEDEQH/xAAbAAACAwEBAQAAAAAAAAAAAAABAgADBQQGB//EAEMQAAEDAgMEBgcHAgUDBQAAAAEAAhEDIQQSMQUiQVEGE2FxgZEyc6GxwdHwFDRCUnKCsiNiJCUzNeFTs/EHFmSSwv/EABkBAAMBAQEAAAAAAAAAAAAAAAABAgMEBf/EADoRAAICAQMBBQUHAwMEAwAAAAABAhEDEiExQQQiUWFxEzKBkdEFIzM0cqGxQsHwFOHxUmKCoiRDRP/aAAwDAQACEQMRAD8A+prxjtQQpGME0IJQxiBIBymAhCQDBUJiuS3AgQMeU6EBSMIVIQrkmBAEIAwmAoCQDKqAQhSA4CYAchsBQEJgyOTACTBFtFsmOacVbSYN0h3FvJ3mPkqbgnVP5r6ErUAFnJ3mPklcPB/NfQO+FxZyd5j5IuHg/mvoFTBmZyd5j5IuHg/mvoFTCCzk7zHyTuHg/mvoFTAXM5O8x8krh5/t9AqZAWcneY+Sdw8H819AqYdzk7zHySbh4P5r6BUvIALOTvMfJLueD+f+wVLyGlnJ3mPkq7nmKpAlnJ3mPkjVDzHUvIgycneY+SLh5hUvIhLOTvMfJPVDzCpkBZyd5j5JaoeYVMJLOTvMfJO4eYVLyFLmcneY+SVw8wqXkEZOTvMfJFw8w7xMrSDEyBOo+SKg06uyW2uSoKDQjggCtJAXMZJhaRjboTdBDwPR15n4JOSjtEVN8ihZoshTAEoAjnARJAkwJMSeQ5lJsEm+BQ+dLpoCU6gOhB7iChNMbTXJDUbOo8xZLYKZOsExIngOJ7uaApjOeAM0iImZt5pt0rEk3sJSrBwkae1SpWVKLTpjteDoQe4qtiWmuSEoADKgOhBjkQUJpg01yRzwNSBx14IbSCmGUxDQnQCpAOwkGQqToTVqhiwHSx1hVSkTbXJUsywEJgWUjvD65qoPvImXAjR71FFEKGMgUgEhAHNjcMKjcrhab8xYwR2gkHwUzjqVGmLI8b1J7gZhXGkWOdJLSC4czN+9Cg9GlsbyL2mtLbwFwlB7YByw1jW2F8w1M8uMd6UE1z4BknGS25uyMwzhUe60PLD2jKIiPJPS7b8RvKnBR8L/AHJtHDF4blIDmuDgZvGjvMSEssG1a5QsGRRk74a/4HxtHPTcxoAkQJ0CMkdUWoixTUJqTHw1ItbBGntsLmyuCajRM5JytHPhMGWOJHokGW8A4m5b2Hkohj0ytGuTNrjT5XXyO0XWpzmbhtnua8OMCHVXW1IqEEDwWMMbi7fn+515M6lFx8or5F1fDE1C+0FmQzqLzPaqcG5X5GcciUNL8b/Y7SFZgQFMCBqAJKQFlDU9xWkOvoRPgrIWZYsp2AcP6Q+uauHvIT4YGlQPoFIYYSAkoAGVMAyixHLicIXua4PIyyI5z4qoukJxsqaBSYKT3k2IkTN819ew+RT62g6UU4UMBa/rswaADOpceJM27k3K9qJUaKGUmiXfaCQ14cZvE3y66bw7k78hKPmO3Kw71a7HOJBzcAz+70oE8t42Q35D0+Y2Ioh2dwxBAeZEfhygghvCLhClxsDj5k+yGoXZMQ7eIdYaQMsa6diNSXQWh+J3YPDFpcS9zs2gP4buNo/UPJTKVlRjR0wpKDKVgANTAIKVgRAD0NT3FaY+pEytZliwgBsN6QWkPeFLgRqzY1wMCgYZSAACKAYlOwFhABBSAR9IG5AJ7frtTsQpw7DYtGoOnEaJ20A3Us0yiDrYXPalbCiOoNMy0GewXQFENJsRlEd3NOwojabRcACeSG2wHCVgElFgBAFONxjKTHVKhytbqYJPIAAXJJtAVIDHf0nptu6lWa2YLi1pLZjedSDjUDb/AJbakLFZYOWm1Y6NrD4hr2texwc1wBBbcEHQgrWqEdFE3PcVcOvoRPgrBWdGhC5MQKHpD65q4e8KXBGce9Qx9CFIZAgBiUAKkAwKYCoEQIGElAACVANKYCFABaUwISkBECI90A205aobGjF6Q1Wuw1YPpuIyE3BaAQJEuF2kGDPCFCy96qfyKcOto8r0TwFbFU21DihDqbSSGg1Rm9KKkweUxK5YY4e2lGqafw+RpJVBSXU9/hsM2mxlNghrAGgdgXaYnTh+PcVpj6+hE+CtxUFiwgRZhzvD65rTH7yJlwVj4rJl9BggRHIGCUAMSgBZQAQUABxQBAgAkoAWUgDKYAQAzUCC5ACpDRzHDvIh1Um0HdbeReZ4KPZ5G7U6L1x/6Tw+G6nZ2M+yENFKoDVoTAGUk9ZTk6FrpI7Hdiy7Thlcc9aukvH12ovFkTi8bddUe7wb2kAt0deQZB7jK6I1XFGUrs66Op/SVrDr6Gc+ClQWFyYhqHpD65pw98mXArPj8lJXQLkrGAJAEpgIkAwTAWUAEJAQoYABQA0JgAoAZqYgFAwBwPFAhigBUAeM6cbKpYjGbMFVrHNDq5cHwQ5rWNIEHXfLfNOWSUMU2vLgIxuSPWYHDspU2sptDGAWa0Q0DsHAKE21Y2dmH1PcVpj6+hEuBHKWUVpIZdh27wWmP3iJcCc+9ZsvoEJICEJgLKACUAISkgCAmBCkBAUANCoBZUNgPCoBHOhIKsx8fjKjzlogkcXAHnoCkp290y3iaXKXqJTrOp+m0t7brXXF7VRn7Oa8zWw1fMJWadjarkmMrhjZPs+ax7Rmjijcv2Lxwc3sfN9sbNr43FB2VhpUWQ3rmFzXOcQ5xpmRBAaBN+K5uz5pRwVbttvZ1S87/g6Z4lrt1S2Pf7Lc70S4OgAW0sNFp2WWRtqTsyzRiuFRqUdT3FehDr6HLPgqWZZCExFlE7w+uaqHvIl8MRqhldDLqbWIdTZ1ZHWuexkuH4AXSeQMFTe9HQsKabvhL99g1dqlrKTjTINR4ZEiWuJIvzFk2xLDbavhWONptNKpVAJ6ova5vGaeo7eHmixeyamovrX7jYXHGpkhsZmB4uLToCkm7FLHpT34dFWG2nnY94YRkeaZaSJkODfjKcXaKli0ySb5Vgx+McKlOi2Q6oHEOGWBkAkX5yEpN8BjgtMpPoGvtIsoGsWHd1aIzWOW3ihvawji1ZFBPkvw+LD8kCz2ZwZGnd4p2Q4abvodQcmmQNCTQAKLA5sbpHC5PcLwiionyWlhtvbReatFxoUHE9XJaG5ASBlFyfYun2eJKqcn8kR7Sfkv5DszpDjNnVjhdouM3c1z4yVGWBE89YWeXE3UsfHWI4ZXdTfxPpmx64LnsB3Ya9n6XcFzwi02jTJ58i9KcS5mGqFtPrHWAb3m/sVSxQydybq+vgTGUoPVHoeBxGMxLMjuqa3OQxrXOcdSLkDTXv1WXZOwdkzy0a3LTu6So6e0duyxinoSt/E+oYOh1bGtOsDMRxdF1rGEYbROWUnJ2zroC57itse9mUxIUUWJKEA9Abw+uauC7yFLgDePes/EfQxdrtAxGBj/AKlX/tOKl8o6sO+PL6L+UTbzAPs4/wDkM9pJQwwO9f6WcmC+7Y712J9wSXDNMn4uP0id+yRaj6hvvCaW5jl/q/UcmE3cTXpcHVGVR3Zb+1oSXNGkt8UZeCoba9UMxWGcSAAyt7mWTfvIWKN4przX9zRx1MdXHNzPa9qHwYwb1fD+xmdGX7rGHWkKlM89x8D2Qpib9pW7fjT/AGN5oVo5B5TvYAEIoCjG6TExqOY0PsSZUPA4eiuHq0aLqLnsNOmXCk6XZwxznObmGkAOAseC6YTbszyQpmD/AOqmwadXZxfWc5xw7XPa5oa17nZTlGhAYTEgckKfs5Rfi6+ZDScWVdDsTFLBPdAa+gWG9pbBBnzWOV07fSzpkrV+hsVszn5yQIsRciDoA0aRzXl5JOXebX7vb0R0xSitIfsrKz6fWuY0MOcQ7KQ4EBpAi4M3nSQuz7Pe8pX5bee7+dJnL2lcG/iXBpE8V05KRnFNl2GPuKeMiZWSossSEkMtoekFpj94mXDKyFmxrgyNr/ecD6yp/wBpyh8o6sP4WT0X8g6SCRh/X01Uhdn21fpZx4En7LjG8GVMS1vY2ZA9pUx4ZpNVlxvxUTR2VpR9Q33hVZll/q/Uc7mD7fPHqP8A9pdSr/8Aj/8AkLtaiH4vCtcJBbW9zCj+pDxSccU2vFf3NLaHoD9VP+bU2Y4938H/AAY+yQWY7E0+ECoP3wD7WlSuToyO8EZfD5HoyrbOKgJDGBTEI4pMZ4rZO3TmdRrEZXEwTdokk5XDl7lrLHKCT6G2PNDLstpL9/Q9ZXfSrUKtCqBBYWOZwLXCN3sM8Es2eOPE8kum/wAehk8b1eX+cnkhsstpjC0A0BuXLJO7A07CV5GPtcs2NXu3z/nmeph9njalPhHfsRuWnDs2cFwmTEnh5fBZ4GnbXnQdqp5LVUcuLNCq7qX5szGlpLSRrqJ4iw+CpZ5dnUfJfv0ZOTsspQ1vh8Gvs/ajnU/6tnUmlpP5joHeIuvTWfXHUvKvj0PPlD2atm5s6pmY13Nk+xbY739DKYWqRkJRaAah6Q+uauHvImXBGLMroZW1sO91fCua0ltN7y82sHUy0d9yFMludGKcVCab5S/kG26Dn9TlaXZarHGODRqU2GBpXb6MpwmAeKWLplsGpVrOYTo4VAII9qSTSZU8kdUHfCRfsum4CmC1wy0gx0iN6eHPRLqTkkt66snUO+19ZlOTqss2jNmmFUeRWvY1e9lO0mEYnD1CDkY2oHOtYvDQ0XNyYKl7NFY393JXu6LwHGkMzCHF4OW0gdYHXvyCdMnZTdPp/YY4X/E9aBY0spPaHSPYSit7J1/dafM7WoSMx4VgKUgKsRVytc7iAfPgqjuJukfLNrtIcTx18V6sYxcdJ5c5NSs1thdIC4NpOBLhZh0gkgRP5b6Ly+3Yljg48p7fM9nsOX/UJuXK5814mts7HND6lImHNcbkWce/sXjYYrDHQ3uejmxNxU1xRVR2gXVjReW5JJJJicoEwdOAWcMbktM/G3/nmazwpYvaRuzrxlSkBmY4EuLSMpBMdsXmYW2fs2uS03vVeS+pzY5PiXCODamMDMlGTmJz1SOfL3L08XZ91FcLd+p53asts9R0ar5mOB/DMfpNwt4qpMiUrjZ3lZMoQJDLsN6Q+ua1h7xMuGJP15LJj6HHtHaIotzPDi2QJEansnsWeTKsato6MHZ3mlpi9y6piIYXlpgCYkTETOqblSuiFjuWmwsrEicp5xImNeaV30E4JOrOfAbSbWBLGuhpLSTAgjxSx5VPhGubs0sLWp87o5sZjQ6p9nIqAkSQ0gZhyzTYKck05aNzTHhcYe22rjf6Awrw2q2kTUDgCW57gsH4XGYdHA6pQaUtPUeSLcHNVV714+XgXVNpgVRRyuzkSNIIveZ7CreVKWmtzNdmbxvKnsX/AGnfyZXTE8IjTmq171Rn7Pu6r8jpVmQJSAj3gCT9SndbhRmY0EUnlx1cdeU7o8gE8S3Qp8HzzbT5PsXr4uDysz3E6OUSapecwptBznlOkfug+C4ftWeP2WmXNrjodf2VHJ7bVFbPb1Nbbm0KRcTLaryYEFwaAALmIvK83F2PLmdy44uunkev/r49njpV34bc+FnM3CZwHPJJN+Qb2RpxXp48WPDHTFbL5v1PMllyZW5Sk9/OqM5td1CoCw3bceUeK6HFTjwc0cksc/L+TqfT0eHEkmXFxvJuoxxpNF5Z65ufj0PZdBnE9Z+kfFZT974GsF3L8z0QXMbkIRQhqB3h9c1UPeB8AaFBXQw+mP3f97fiuTti+7Xqej9mfjP0Zo1t4U6f5oJ/S0An4LV70jlj3ZSn/lnW4e4rStjAwOiR3K3rT7guXsnD9T0/tL34fpJUH+YN9X80P8x8BL8i/U1a9PfpujQuv2Fq6JLvJnFF9yS/zkycT/uFL9B/i9c0vzC9Dtx/kZ+v0NM/649Wf5BdL/EXoci/Bf6l/B1SqMCDt8O1AMLrjv8AcjatwRh1i40KskFrXODTJJ3XuF/CB4K8HvonLtE8c7Zjq1QMbxN+wLvyZ3jjS5OKHZ/avyOjbmJbQpjD0rNGpH43aE92oHiuXDj1y72/j6nZmy+xjpx8/wAf8nnBovR4VHmPc62bSdERoNfrVZuCuzVZGcj6mYknUqjNuy5ldxDWRPLvUtqO5a3pH1fo5s0UGZQZJbLjzMaCOAXEpapN+TO3TpjR2kLE0FlOwLKLd4KsfvEy4FWZfQw+mP3f97fcVydrf3a9T0fsz8f4M0cIJJfyAYPAAuPn7ltDd38DlyOlp9WdTitTAweiQ3K3rT7guTsnEvU9P7S96H6SVP8AcG+r+aH+Z+Al+RfqbdJ4cJHM+wkfBdKepWefKOl0YeK/3Cl+g/xeuaX5heh6GP8AIy9foabv9cerP8guh/iI5F+C/wBSLy09gVUzHYPV2iT3pJAAUnfmnwRpYWYu0OuDXUsjC1xMFhIdJMmWEfFPFPS/EJQ9oqOLFvZhaThM1CIceX9o7StHc5ebCTWKF9OnmeIxJc90mSSYty5Bd8MccUdKPLlNzep9Sh2gWpA1CgXEAcfclJ0UlboNWnBMSYPu/wDCiwcadHXgsI8gupi7YvyuAD26rLM1Rthi5SPq+zKrcggEAAsjUgsJZB/+q5Mckt/U7JIbEPIaYEmLDmbws26KXJXh6LgAXmXQNLAHs5ojFoGzromXBaw95Ey4EWZS4MPpgf8AD/vb8Vydr/D+J6P2Z+P8A9FcUX0S1xlzHEHuN/mjsstUK8BfaWLTl1LhmyV1HAYXRJ25W9afguXsr2l6npfaXvQ/SVY1hdj2tDi0mnEiJFjzUyTfaEr6FYmo9ibauma2x6ZZRY06jMCeZzOXRh2gkzi7VJSytry/hGZivv8AS/Qfc9YS/ML0OuH5GXr9DTP+uPVn+QXR/wDYjjX4L9UdmZaGAma8dkqeoFeMxYpt7TYd5TbouENTMvH1iwxvFx1dGk8G8kmmuDSC1HiNv1yX5bw3SZEn8xXb2WFR1Pk87tcnLI0+EJhMW0jKRB4Rx5rWSZlCUapmfispeSDY9nuW0bSMW9w0sQWTl1g8vilPgcXRUXePCT9d6ih8noMDRccNUyF7ZEOLA1xaJBJIN4gcLrk7RKmjs7PHY9fsN1U1DSfkjKaxeyclQvIgsBu24JjtXNjjbaXqdE2qRds3F1K1R74DaDCWsOrqzhZzjyaDIA4ppJ7g6WxqkqiSyh6Q+uaqHvIUuGKPr2KGx9DC6Z/d/wB7fcVy9r9xep6X2Z+P8Dn2b/Sxj2cKrQ4d8An4qcT0ZWvE0z/e9lU+sXR6NxXY2eWYHRIbtb1p9wXH2TiXqel9pe9D9JKx/wAwZ6v4FD/Mr0CP5F+puldZ5rMLE/f6X6D7nrkl+YXoejj/ACMvX6Gk/wD1x6s/yC3b+8RyL8F+qOoBWjAqa+XdwI9ohLUrKrYq2hhxVaWmWngfiFMpc3sVjlodmZiKWJp5QK2ckwGhrQY4mToAFbbq0aa8Uuh5HpQahc01DPpNExOWxBMdpI8F0diy61Kuhx9vjBSi4mFddx5zGaJ0Ex7lTdCKnBLkaLKTL6ICz6D0PwwFE1A2TJjmQBovM7ZHVLV4HodnXdrxLaNQ0a9R2Yim7Dl1MHRkOOdg8Tp2rDFOMoqa6o3ktqO/CUSzD4emCZlknQn8bpHmqlwkEVuzRY4HQ2+ITRJ0UXQQtoe8S+Cvn3/JZFdDE6Yfd/3t+K5O2fhr1PR+zPx/gU9IhkOHrj8BAPcQEs+zjMvsXfWTE+ts3x9eS61uea/AxOiXoVvWn3BcvZPdl6no/aXvw/SJWH+YM9X80f8A6V6BH8i/U3H1ILRzJ9gJXVfB56jabMPF/f6X6D7nLln+YXod+P8AIy9foaNQf1hP/TP8gtn7/wADlX4L/UjpbTGsK0YFbGCXk8SPYFG25XgLWa9gzU94CSWHX9pOniinFd0FJPkXCiWh2fW5LoseIE6RySSvqEvBnmumGzDu1C6QSbG0WGnPRdPY46cknd2YdpalBbbo8dWpwfmvTR57R0isGsa0TJHjBWbjuW5JI5ajIgHUC/itFwZHdhsIMrJ1eHEX0aCA2O8hywnL7z4M644fudb6uj1eyMDiX0OqzNpUiDD2EuqukzImzdO2Vw5Z/eWdUElFGezA42q6Gte6i2Wjri1lUsdlzkgdxIUKK4Ro5Ktza2nVxDqzW4ekT1YnM6AwOcI0Jkw3+SzepyVIqOmu8zzu1dj4qnSFStiHPc58FjScsukiIjROXkVCS4R9Ep+kF0x945nwSmoH0MvpFgqlan1dMD0gZJgWn5rlzwc4qKO3sWaGLJrk+g208I6rQNPLeBEkQCIvKrJBzx6RYMqxZvaXsX4JtRtJrXt3mtAMEXIt7lpBSUUnyZ5njlkbi9mzj2DgqlEPDx6Ty6QQYEe9Y4YOCafib9sz48rTi+FRH4OocUK+XdDMsSJlP2cvba+gLPj/ANO8V72XOZVdXY4tDabQ7iCS4jkrqbndbGV444mk7kVY3Bu+0Uq7RmDQWuA1gg3HPVROD9opr4l4s0fYywva90dDWF9TOQWtDconUkmfJaJapX0MZNQx6eXdnQKQ5KqMtQThxwJb3FLSmGquSCnaJPG/FCjXUTdsw9pYak1wbWD6gqTAFiX9obwPNYuKjLvOzRNyjtsZI6MGkRVfUOjminJcGNdvC5XTguDM8rUked2pSDXuF/FepB2jzpqmcLXkXGqukZEpMNR4bO84gedpUuVI0xxcpJLqaOJx0VXhoENaKbezLx7f+Vz4o65OTPS7bJYscMUeeX/Y9thdoOoU2CswimGtio27IIEZxq0ye5cE71PwCMU0a9Jhcx8PkvaYc20SLEEJ4XV3yxz6GNhNrvaxjapaKzHZKrLkuAt1jeXA3UOUbvwK0N/EowVR2LxD3AnqKTwRzdUA/iku+/Ib7h6xjbhdMPeMZcCLNjXBS8VCTlLQOEzy4+PsHbalQnYC2r+Zvlf5TF/HsR3Rd5igVubPI9/yHhPGxaY+8EtrfmZ5Hun3mO4c03pDvC/1ubPb5T5Ce9JaR94IbW5s8vriT4AI7ou8B3W82fX/AAI8SeFzuhUg0usneLY4xPkJ7fd2o7oKzoUjJKQxoVoCg4ZufrIl2gJ4DkOSjQk7C3wcHSGrlpg/3R7CtscbZnN0j57tN8kld8FSOKZl579ydkUeh2VhOraapFxAb6x9h4ASVy5J3I9PseFJ6n1/jqZ208IaVUs46jtHMKuz5IuD8UcvatTyts9xh6b67G061Tq2FghtN39R4gCKjxZvc2/avO1R103v+x3VtaR3bAwjMO00GQCwE2LjLRpM9ijA5bxn7279R5KrUuODi2/sRtb+tn6sZYqECXOYBYNP4SdJ7lbVrUSnpdGpsXAijQYwWtN9b3v7FpBUkKTts0aB3h9c1pB95ES4YAFHVj6HBWbWD3ETlluWC3hGbX61VbdQDhW1i1wqGDAykERIF+4k696m0G5R1eJknm1sbzSA4HMbct4tn+xX3RF9QVv6UTaesgieEAE68fCVNoZy0qFeXOOeSAPSZHo8p/NfgrWkR1YtlS2QnQggFoBMWme33KNhleEFbM3P6MDNJabhpEyLkF3kjYCVadYO3SSM15y+jbT2pqg3Fa2taSRwPonRvpDvcl3Q3FwTa4yTmi2bMWzMuki8kcI+Sb07iTZqEqbHQQEwPO9MKkMY3mSfIR8Vti94xycHgsXVkwu1cHHIqoYV1R4YxskkBo5lKT0q2EIuTpHqNoblMMYW7jsgJE53wescByzWnsXh9pzuMlFdT18s3hjHTt9CzaVJr+pqyJLYnhIkO9xXVB1N1w1/BjngtSbPTU6bIAlj22tDbW4wuWc4qSpp+XH+UbKzmcyKzDTMksfuzc5I3R5mxWcMerIpQtbNVfh9S9XcafijtZFWmyLAEFzTru3ymLa5V0YpqcO705M5LTI7C5bWZj4cbw+uaqC7yFLhkB+vJZ9WPoQp2MCkAkpgLCACCgAEIACAASgCAI4AbMgCEIoAyixHleku/VibNaB46n3hb4nyzPKro85jcG1oJJG8NeXctoTdmE4JKzo2FT6inUxL93KIbPAnU+AWGfPq9P5Ons2DTvL/ABHi9v7ZqYmALMa7q8kRU5lxBgybmFzwglkcpctWvD0+Asz9rO69D3FCmfsbRBb1RFnNgta9oi3DejzVYnLSpS5TOuePXGl1W3qjVo7TcabP6jLtGbOzgNZXn5M0oyabi/VGkcSa4YKZe6rnp1GWY6Pw5DG84jUWvyRhclLuVunwOWlR7yNOnTrsl858wBIFm+A4TKEu0wk5Un5IzvFJVwco2piNeriDcFrtFm+1doX9H7Mv2WPxPT0DvBexD3jifDK495Wb6lLgYJICFMAAJAElMBYQwDKaAVyTYCpANKYESYDSqASq6ASeCVAeUxziSXcSSV0QVKjCZmtwzqzwyeIRllS0ovDh19+Xuo7+kOwX4lgw9NwZSZao45pJOoGUzPiFzS7rT8Dpk7j5v+DR2N0UwuFEsZnqiB1lSC70ZhoiG+AnmSolxJeH0sxiuGPjMPNd7D6NZg1/MLj4LWLttf5wdMJfdp+DLqjnHDO6tgNRgs2BvFpBLD3iQkoL+ozyatVor2zhKbKbura1rqkUwZIs85Tx4CSox48cXqile4nKTVMrxu06dBknEB0Hda0tc55iA0C/FZqM4vkdp9Dye0a20qZYauIqPNdzurw7RSYIa0vio9rdxuUGYuea66Utq28bZNrofTaHpD65pQ94zlwxWKBhKGMASAYpgKkAQmIQoYyBJARyYCtSAdPagAfrkhMDhxWIBtwCcdxNmHi5MhoufqStJSrZcjxYlN97g6MHQ6kAATWqaD8jeLioSOqVS42ijeZhw1jWDjqeZ5pT3pHM5W7HcLv/AFgeGUBZR2lkvrJL/wBUhLhehwbQoF7Wkek0bp/uYdPJLHJpx9K+KNccktujMPa+230Aa1LD1q25nqNY1uRoBhxLyQc2tgCbLqUFJCnJRuLRpbCrUsU41XsaSySy8h1N7Q+m8A8cjo7wUoJRen1MsipbHZUwNIP65zWDI05bABoN3v5TYX5BZpdRtnz/AKSdIRi69EYRx3BVAqQMpJYQ6J9HcDrkd0q94ppcmkIq9+D6rhxvD65p4/eMJcMqWfiUuAhKxkcmBEgCmApKQECaQCuQ2AAkASmBXUqga68uKhyXA6OTFYgkch71rGN8kN1wZ8OeQAiUq2iVDHq3Z3MwwbEAF/Pg3t71GrTua2uOhZTwIY4RJfUMucdY5Ln7Tkk5Y8UP6nv6dQ1Wm+iOqjUzPngDA8OKWDM8uVvom0vRdfmRJaY0SuDFQ/3A+UJZoyUMj/7k/lp/3HBpNEbT1E67zTyPFbrHcmvivUnVRj9IQaFCvXZ+Gm8uYNCYIsPFbrkpTuOlnnOg2fDVqlCoQXUqFJrHR6dIyQ4d2Yt/arnNrvE1apmx0x2w1lA0W71WuCxjRwBtJ9w5rG30GkkzjrbDo4TAGm0BrywmfxOe4BrtOQcR2IySe1hBb7Ht6HpD65q4e8Zy4YGhQMBUjAE0AxCGAsoAICdAKUABIBKoSY0UPzcCluVsVhhHBNbcIW7FdQJ9Kw9vklb6hpSLsPR4MGUcT+I93JUt+CpOuTopsE2Fh7Ssl357cL92Q2WRdzuOg8oWmhanPqT0ojaQaLRMQJ0ntU4sMcaSXRUEm5cnLTxFQbtWlrbMw5m9hvcDwVyp2ug+tnXmnwTjNSWwqowOmNEOoEOc6C6nIkZLPb6Qi97RKmTadxKgle53YvY7aji9u7Va14YZIylwvpw7FeONt+jE5VRm7A6NGjUdXruFWsYhxk5e2/4uCmLdbjlTewm36zKzhTbmcac5iAcjc2UQToT2LPLLY0xqup6igN4fXNdMF3jnlwxR8Ss+tFEF0qGQiE6AiGBMqVCskpsAZUIYCEMBSJSAQ0iNChodojmO/N5Kd/EdoLcMNdT2p6Fywc2WQmyQhqK6AMBCdUIkpADKqSAw9s7NxL3sqUa9MGm8PYx9MxplLC9jgcrhIu0xY8FUXFXsIwMT0ndiKlPAuomnUqVsji2qw5BTmoTB3muhoIsQeafsm46k6Has9wygeD3AhpuIkmIl0i54pYlTbJk9ik1ml3Ul0vDQ48CWklua1hJCylZYv2FrafV0wGiQbc8wJJ5mycoXGgUt7O6gd4fXNaw5IlwxGhQ1uUHRIATKBkhABlAgQgZJRwIVHIwQjgAyixEhKgGlOwJCYEQAZQBIRQElFgCEAc1TZtE1W1zTb1rAQHxvAG3inbEdZqhoc4kABpJJ4AKovmvAmRyYTDNaX1BJNUgknkAA1o5NGsdpWUJPTcjRnSSrtCGo+kPrmqh7xL4ALSoez3GuCFAyJAQlMAQkMIKdiAkAEDI5ACgI4AaUWBExBCLAKLAiACSgBYRQBBTESEgFaSX5YEBpLp0jgPO6vG936CkthiVJQkIAYFF1wItpvmzr8jxBVKWraRLVboSIUVvRYHJMABIDm2nj20aZqOk3AAaJc5zjDWgcyU230NcOKWWelUurb4SXLZRgdpZ3OpvpvpVAA7K+LtOhBBhNxkn3lRWXCoJShNSXkaAKDAUlFALUflBcdAgZzYjatFji1zwC2xHIwCZ7gQVLkjePZs0kmoun/wAHSD/x2/VvNBg1RY1wVCFDwdCDCVMQWu+vrx8k6AIeDp9FOgBKW4DSmFipAW0WzroLlXBePAmyPqnhYcgk5t7LgNKK1JQHJgK4pAWUzCadMCw1z2eQVPJInQiCsezyCXtJBoQTWPZ5BP2j8g0IxOlzcRUwxGFANZr6bmTlbo9ue7rTkL9U4ZLmtXCKTlBPT1VfBmfszZGIecQMSYY5gp08pGcX33S2wBAaBxstM2VSal1JjcYuC4Gf0Vs4DFYgNJsMwIa3gwSLjTtss/a+QUX4To+WD7zVcTqXESY8PDuJSeReA6Ouns002vAqPfmFg6LXmylyvoBm47Y9Zz6pbkIqOeQSSCM9MMvbmD4LFwdnrYe2Yoxhd2kl8pN+PmXYno5nf1n2isw5YytdDJDGskA9y6IzSVUeVPeTaA/o3ZgGIrDI0tBtfMSZPbcgFP2i8CaA3ow0U3sFerLiHZ7ZhDy8+ZJ8LJ+08g0godF8mb/FVzmDm3cLZnF+YQNZLvPsQ8vkFFX/ALQHDE1xczBADp/NzMxfs7Ue1voFF2J6L5yScTV3mtaRIHotAJHI2nskoWTbgKNvAU+qptpzmy8SNbk+GqlTBxOkVeweQT9p6CoDqp0tfkAk8jew1HqVgqRhchoZXKEASgAgqRjApoRHJAAFMBiEUAhSfADBNAAlJgAIQBKpgCVKAYKqABKQBBQAXIEKHIGMqAQuSYDBCEAoGCUAQoaAR6ACNEhEKYyIEFvFAySkxETGTikhAlMASkMgKYiJDDzVIRCgCEoAJR0AClAQn3qgIgCckgIDZHQBXFAwKkI//9k="
+                  class="d-block w-100 mmb"
+                  alt="..."
+                />
+              </div>
+              <div class="carousel-item">
+                <img
+                  src="https://ik.imagekit.io/mprhlnakz/Picture1.png"
+                  class="d-block w-100 mmb"
+                  alt="..."
+                />
+              </div>
+              <div class="carousel-item">
+                <img
+                  src="https://ik.imagekit.io/mprhlnakz/Picture2.png"
+                  class="d-block w-100 mmb"
+                  alt="..."
+                />
+              </div>
+            </div>
+            <button
+              class="carousel-control-prev"
+              type="button"
+              data-bs-target="#carouselExampleIndicators"
+              data-bs-slide="prev"
+            >
+              <span
+                class="carousel-control-prev-icon"
+                aria-hidden="true"
+              ></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button
+              class="carousel-control-next"
+              type="button"
+              data-bs-target="#carouselExampleIndicators"
+              data-bs-slide="next"
+            >
+              <span
+                class="carousel-control-next-icon"
+                aria-hidden="true"
+              ></span>
+              <span class="visually-hidden">Next</span>
+            </button>
+          </div>
+          <p style="text-align: center">
+            Một số sách Kiều <br />
+            [Nguồn: Internet ]
+          </p>
+        </div>
+      </div>
+      <div class="text-container">
+<p style="font-family: 'Lora', 'Times New Roman', serif">
+<strong>A. Truyện Kiều bản gốc</strong>
+</p>
+
+<p style="font-family: 'Lora', 'Times New Roman', serif">
+Trong kho tàng văn học dân tộc Việt Nam, Truyện Kiều của đại thi hào Nguyễn Du không chỉ là một kiệt tác văn chương mà còn là một kết tinh rực rỡ của văn hóa dân tộc. Tác phẩm phản ánh sâu sắc đời sống xã hội phong kiến, thể hiện tư tưởng nhân văn cao cả và góp phần định hình bản sắc văn hóa Việt Nam qua nhiều thế kỷ.
+</p>
+
+<p style="font-family: 'Lora', 'Times New Roman', serif">
+Trước hết, Truyện Kiều mang giá trị nhân văn sâu sắc. Nguyễn Du đã dành ngòi bút của mình để bày tỏ niềm thương cảm sâu sắc đối với số phận con người, đặc biệt là người phụ nữ tài sắc nhưng chịu nhiều bất hạnh. Thúy Kiều – nhân vật trung tâm của tác phẩm – là hiện thân của tài năng, hiếu thảo và lòng vị tha, nhưng lại bị xã hội bất công vùi dập. Qua đó, Nguyễn Du lên án mạnh mẽ những thế lực tàn bạo của đồng tiền, lễ giáo phong kiến hà khắc đã chà đạp lên quyền sống và hạnh phúc của con người. Đồng thời, tác phẩm khẳng định khát vọng công lý, tự do và hạnh phúc – những giá trị nhân bản vượt thời gian.
+</p>
+
+<p style="font-family: 'Lora', 'Times New Roman', serif">
+Bên cạnh đó, Truyện Kiều còn mang giá trị đạo lý truyền thống sâu sắc. Tác phẩm thấm đẫm tư tưởng “văn dĩ tải đạo”, đề cao những phẩm chất tốt đẹp của con người Việt Nam như hiếu thảo, nghĩa tình, chung thủy và lòng nhân ái. Hành động bán mình chuộc cha của Thúy Kiều là biểu hiện cao đẹp của đạo hiếu – một giá trị cốt lõi trong văn hóa dân tộc. Tuy nhiên, Nguyễn Du không tuyệt đối hóa đạo lý mà đặt con người trong những xung đột khắc nghiệt giữa bổn phận và số phận, từ đó bộc lộ nỗi day dứt nhân sinh sâu sắc.
+</p>
+
+<p style="font-family: 'Lora', 'Times New Roman', serif">
+Không thể không nhắc đến giá trị nghệ thuật và ngôn ngữ của Truyện Kiều. Tác phẩm là đỉnh cao của thể thơ lục bát, với ngôn ngữ tiếng Việt giàu nhạc điệu, tinh tế và giàu sức biểu cảm. Nguyễn Du đã kết hợp hài hòa giữa ngôn ngữ dân gian mộc mạc và lớp từ Hán – Việt bác học, tạo nên một phong cách nghệ thuật độc đáo. Nghệ thuật miêu tả tâm lý nhân vật đạt đến trình độ bậc thầy, khiến các nhân vật trở nên sống động, chân thực và có chiều sâu nội tâm.
+</p>
+
+<p style="font-family: 'Lora', 'Times New Roman', serif">
+Hơn thế nữa, Truyện Kiều còn mang giá trị văn hóa dân gian sâu rộng. Tác phẩm đã vượt ra khỏi phạm vi văn chương để đi vào đời sống tinh thần của nhân dân. Những hình thức sinh hoạt văn hóa như lẩy Kiều, bói Kiều, ngâm Kiều, hát Kiều cho thấy sức sống bền bỉ của tác phẩm trong cộng đồng. Nhiều câu thơ Kiều trở thành thành ngữ quen thuộc, phản ánh tư duy và cảm xúc của người Việt qua nhiều thế hệ.
+</p>
+
+<p style="font-family: 'Lora', 'Times New Roman', serif">
+Ngoài ra, Truyện Kiều còn thể hiện sự giao thoa và tiếp biến văn hóa đặc sắc. Dựa trên cốt truyện Trung Hoa Kim Vân Kiều truyện, Nguyễn Du đã Việt hóa sâu sắc cả về ngôn ngữ, tâm lý và tư tưởng, biến câu chuyện vay mượn thành một tác phẩm mang đậm hồn cốt Việt Nam. Điều đó thể hiện bản lĩnh văn hóa và khả năng sáng tạo độc đáo của dân tộc.
+</p>
+
+<p style="font-family: 'Lora', 'Times New Roman', serif">
+Tóm lại, Truyện Kiều là một tác phẩm mang giá trị văn hóa toàn diện, kết tinh trí tuệ, tâm hồn và bản sắc dân tộc Việt Nam. Với tư tưởng nhân văn sâu sắc, giá trị đạo lý bền vững, nghệ thuật ngôn từ đỉnh cao và sức sống lâu bền trong đời sống nhân dân, Truyện Kiều xứng đáng là viên ngọc quý của văn hóa Việt, đồng thời khẳng định tầm vóc vĩ đại của đại thi hào Nguyễn Du trong lịch sử văn học dân tộc.
+</p>
+
+<p style="font-family: 'Lora', 'Times New Roman', serif">
+<strong>B. Truyện Kiều bản Tiên Điền</strong><br>
+<strong>Cầu nối văn hóa cho thế hệ trẻ</strong>
+</p>
+
+<p style="font-family: 'Lora', 'Times New Roman', serif">
+Trong bối cảnh văn hóa đọc đang chịu nhiều thách thức từ các phương tiện giải trí kỹ thuật số, việc đưa Truyện Kiều vào hoạt động khai bút thư pháp tại các lễ hội văn hóa có ý nghĩa giáo dục to lớn.
+</p>
+
+<p style="font-family: 'Lora', 'Times New Roman', serif">
+Thực tế cho thấy, chúng ta dễ dàng bắt gặp hình ảnh những bạn trẻ xúng xính áo dài, vây quanh chiếu thư pháp để xin chữ. Thay vì chỉ xin những chữ Hán – Nôm xa lạ mà đôi khi họ không hiểu hết nghĩa, nhiều bạn trẻ ngày nay chọn xin những câu thơ Kiều chữ Quốc ngữ. Điều này cho thấy sự chuyển mình trong nhận thức “quay về với giá trị cốt lõi của Tiếng Việt”.
+</p>
+
+<p style="font-family: 'Lora', 'Times New Roman', serif">
+Thông qua hoạt động này, giới trẻ sẽ nhận ra rằng: Tiếng Việt mình đẹp lắm, và Truyện Kiều không hề cũ kỹ. Những triết lý nhân văn về hiếu nghĩa, tình yêu thủy chung… trong Kiều vẫn còn nguyên giá trị trong xã hội hiện đại. Một bức thư pháp viết câu “Đã mang lấy nghiệp vào thân / Cũng đừng trách lẫn trời gần trời xa” có thể là lời nhắc nhở nhẹ nhàng về tinh thần trách nhiệm cá nhân cho một người trẻ đang lập nghiệp.
+</p>
+
+<p style="font-family: 'Lora', 'Times New Roman', serif">
+Cố học giả Phạm Quỳnh từng nói: “Truyện Kiều còn, tiếng ta còn. Tiếng ta còn, nước ta còn”. Việc lan tỏa giá trị Truyện Kiều qua hoạt động khai bút thư pháp chính là một cách thiết thực để giữ gìn “tiếng ta” và “nước ta”.
+</p>
+
+<p style="font-family: 'Lora', 'Times New Roman', serif">
+Giữa guồng quay hối hả của cuộc sống hiện đại, phút giây dừng lại bên chiếu thư pháp, ngắm nhìn mực tàu thấm đẫm lên trang giấy đỏ, thảo nên những vần thơ lục bát của Nguyễn Du, là lúc tâm hồn ta được gột rửa. Ta thấy tự hào về di sản của cha ông, thấy yêu thêm tiếng mẹ đẻ.
+</p>
+
+
+
+      </div>
+    </div>
+    <script type="module" src="all.js"></script>
+  </body>
+</html>

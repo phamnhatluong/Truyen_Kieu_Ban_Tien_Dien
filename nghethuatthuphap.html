@@ -1,0 +1,313 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="icon" href="img/snapedit_1745406959124.jpeg" />
+    <title>Nguyễn Du</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://getbootstrap.com/docs/5.3/assets/css/docs.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"
+    ></script>
+    <style>
+      .drum-container {
+        border: none;
+        height: 572px;
+        border: none;
+      }
+      .nguyendu {
+        display: flex;
+        position: absolute !important;
+        width: auto !important;
+        height: 70% !important;
+        bottom: -5px; /* Adjust this value to position the image vertically */
+        justify-content: center;
+        align-items: center;
+        z-index: 10; /* Ensure this is above the drum images */
+      }
+      .mmb {
+        height: 500px;
+        z-index: 99999999999999999999999999999999;
+      }
+      .forum-button {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        width: 60px;
+        height: 60px;
+        background-color: #ff9f00;
+        color: white;
+        border-radius: 50%;
+        font-size: 24px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-decoration: none;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        z-index: 1000;
+        transition: transform 0.2s ease;
+      }
+      .forum-button:hover {
+        transform: scale(1.1);
+      }
+    </style>
+  </head>
+  <body>
+    <a href="forum.html" class="forum-button"> 💬 </a>
+
+
+  <nav
+      class="navbar navbar-expand-lg bg-body-tertiary"
+      style="background-color: #ff9f00"
+    >
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">
+          <img src="img/snapedit_1745406959124.jpeg" class="avt" alt="" />
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link active underline-animate" href="datvande.html"
+                >Đặt Vấn Đề</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link underline-animate"
+                href="gioithieukhaiquat.html"
+                >Giới thiệu khái quát</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link underline-animate"
+                href="nghethuatthuphap.html"
+                >Nghệ Thuật Thư Pháp</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link underline-animate"
+                href="vanhoadongho.html"
+                >Văn hóa dòng họ Nguyễn Tiên Điền</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link underline-animate" href="TruyenKieu.html"
+                >Truyện Kiều viết tay bằng thư pháp quốc ngữ</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link underline-animate" href="sosanh.html"
+                >So sánh giá trị </a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link underline-animate" href="ketluan.html"
+                >Kết luận</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link underline-animate" href="nguon.html"
+                >Nguồn</a
+              >
+            </li>
+            <li class="nav-item">
+              <a href="Truyện Kiều Bản Tiên Điền.docx" download>
+                <button class="logout-btn">
+                  Tải thông tin chi tiết tại đây
+                </button>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div
+        style="
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 16px;
+        "
+      >
+        <div style="display: flex; align-items: center">
+          <img
+            src="https://i.pravatar.cc/100"
+            class="avt"
+            id="userAvatar"
+            alt="avatar"
+          />
+
+          <h4 id="welcomeText" style="margin: 0"></h4>
+          <input
+            type="file"
+            id="avatarInput"
+            accept="image/*"
+            style="display: none"
+          />
+        </div>
+        <button class="logout-btn" onclick="logout()">Đăng xuất</button>
+      </div>
+    </nav>
+    <div class="content">
+      <div class="image-container">
+        <div class="drum-container">
+          <img
+            class="chin rotate-cw"
+            src="img/Vong 09.svg"
+            alt="Vòng ngoài cùng"
+          />
+          <img class="tam rotate-ccw" src="img/Vong 08.svg" alt="Vòng giữa" />
+          <img
+            class="bay rotate-cw"
+            src="img/Vong 07.svg"
+            alt="Vòng trong cùng"
+          />
+          <img
+            class="sau rotate-ccw"
+            src="img/Vong 06.svg"
+            alt="Vòng trong nhất"
+          />
+          <img
+            class="nam rotate-cw"
+            src="img/Vong 05.svg"
+            alt="Vòng trong nhì"
+          />
+          <img
+            class="tu rotate-ccw"
+            src="img/Vong 04.svg"
+            alt="Vòng trong tam"
+          />
+          <img class="ba rotate-cw" src="img/Vong 03.svg" alt="Vòng trong tứ" />
+          <img
+            class="hai rotate-ccw"
+            src="img/Vong 02.svg"
+            alt="Vòng trong ngũ"
+          />
+          <img
+            class="mot rotate-cw"
+            src="img/Vong 01.svg"
+            alt="Vòng trong lục"
+          />
+          <img class="nguyendu" src="img/anhnguyendu.png" alt="ảnh Nguyễn Du" />
+        </div>
+
+        <div class="anhtruyenkieu">
+          <div id="carouselExampleIndicators" class="carousel slide">
+            <div class="carousel-indicators">
+              <button
+                type="button"
+                data-bs-target="#carouselExampleIndicators"
+                data-bs-slide-to="0"
+                class="active"
+                aria-current="true"
+                aria-label="Slide 1"
+              ></button>
+              <button
+                type="button"
+                data-bs-target="#carouselExampleIndicators"
+                data-bs-slide-to="1"
+                aria-label="Slide 2"
+              ></button>
+              <button
+                type="button"
+                data-bs-target="#carouselExampleIndicators"
+                data-bs-slide-to="2"
+                aria-label="Slide 3"
+              ></button>
+            </div>
+            <div class="carousel-inner">
+              <div class="carousel-item active">
+                <img
+                  src="https://ik.imagekit.io/mprhlnakz/1e8308db-52d1-4948-86e9-22df6bb10936%20(1).jfif"
+                  class="d-block w-100 mmb"
+                  alt="..."
+                />
+              </div>
+              <div class="carousel-item">
+                <img
+                  src="https://ik.imagekit.io/mprhlnakz/d0d23f04-c396-48c4-8991-2debcc05e737.jfif"
+                  class="d-block w-100 mmb"
+                  alt="..."
+                />
+              </div>
+              <div class="carousel-item">
+                <img
+                  src="https://ik.imagekit.io/mprhlnakz/0a0a42f0-7a8f-45ba-8fe7-1ea4fb9eb870.jfif"
+                  class="d-block w-100 mmb"
+                  alt="..."
+                />
+              </div>
+            </div>
+            <button
+              class="carousel-control-prev"
+              type="button"
+              data-bs-target="#carouselExampleIndicators"
+              data-bs-slide="prev"
+            >
+              <span
+                class="carousel-control-prev-icon"
+                aria-hidden="true"
+              ></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button
+              class="carousel-control-next"
+              type="button"
+              data-bs-target="#carouselExampleIndicators"
+              data-bs-slide="next"
+            >
+              <span
+                class="carousel-control-next-icon"
+                aria-hidden="true"
+              ></span>
+              <span class="visually-hidden">Next</span>
+            </button>
+          </div>
+          <p style="text-align: center">
+            Thư Pháp <br />
+            [Nguồn: Internet ]
+          </p>
+        </div>
+      </div>
+      <div class="text-container">
+        <p style="font-family: 'Lora', 'Times New Roman', serif">
+Nghệ thuật thư pháp là một loại hình nghệ thuật viết chữ đẹp, trong đó chữ viết không chỉ dùng để truyền đạt nội dung mà còn để thể hiện cảm xúc, tư tưởng và giá trị thẩm mỹ của người viết. Thư pháp coi mỗi nét bút là một tác phẩm nghệ thuật, kết hợp hài hòa giữa hình thức chữ, bố cục, nhịp điệu và tinh thần.
+</p>
+
+<p style="font-family: 'Lora', 'Times New Roman', serif">
+Thư pháp xuất hiện từ rất sớm, gắn liền với sự ra đời của chữ viết. Ở phương Đông, đặc biệt là Trung Quốc, Nhật Bản, Hàn Quốc và Việt Nam, thư pháp chịu ảnh hưởng sâu sắc của chữ Hán, chữ Nôm và triết lý Nho – Phật – Lão. Người viết thư pháp không chỉ rèn luyện kỹ thuật cầm bút, điều khiển mực và giấy mà còn tu dưỡng tâm hồn, bởi “chữ viết là nét người”. Một tác phẩm thư pháp đẹp phải toát lên được thần thái, khí chất và nhân sinh quan của tác giả.
+</p>
+
+<p style="font-family: 'Lora', 'Times New Roman', serif">
+Tại Việt Nam, nghệ thuật thư pháp có truyền thống lâu đời, gắn với đời sống văn hóa dân tộc. Từ thư pháp chữ Hán, chữ Nôm đến thư pháp chữ Quốc ngữ ngày nay, thư pháp Việt đã có sự sáng tạo và đổi mới, vừa giữ được hồn cốt truyền thống, vừa phù hợp với thẩm mỹ hiện đại. Những câu thơ, câu đối, danh ngôn hay tác phẩm văn học như Truyện Kiều của Nguyễn Du thường được thể hiện bằng thư pháp, góp phần tôn vinh vẻ đẹp của ngôn từ và giá trị văn hóa dân tộc.
+</p>
+
+<p style="font-family: 'Lora', 'Times New Roman', serif">
+Ngày nay, thư pháp không chỉ xuất hiện trong các dịp lễ Tết hay không gian tâm linh mà còn được ứng dụng trong trang trí, giáo dục và đời sống tinh thần. Nghệ thuật thư pháp vì thế không chỉ là nghệ thuật của chữ viết, mà còn là nghệ thuật của tâm hồn, giúp con người hướng tới cái đẹp, cái thiện và sự an yên trong cuộc sống.
+</p>
+
+
+      </div>
+    </div>
+    <script type="module" src="all.js"></script>
+  </body>
+</html>
